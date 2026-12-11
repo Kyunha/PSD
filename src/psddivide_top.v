@@ -29,34 +29,33 @@ wire start, stop;
 
 // Instantiate the divider datapath:
 psddivide
-	psddivide_1
-	( 
-		.clock( clock ), // master clock, active in the positive edge
-		.reset( reset ), // master reset, synchronous and active high
-
-		.start( start ), // set to 1 during one clock cycle to start a division
-		.stop( stop ),   // set to 1 during one clock cycle to load the output registers
-
-		.dividend( dividend ),  // the operands
-		.divisor( divisor ), 
-
-		.quotient( quotient ),  // the results
-		.rest( rest ) 
-	); 
+       psddivide_1
+      ( 
+	    .clock( clock ), // master clock, active in the positive edge
+        .reset( reset ), // master reset, synchronous and active high
+		
+        .start( start ), // set to 1 during one clock cycle to start a division
+        .stop( stop ),   // set to 1 during one clock cycle to load the output registers
+		
+        .dividend( dividend ),  // the operands
+        .divisor( divisor ), 
+		
+        .quotient( quotient ),  // the results
+        .rest( rest ) 
+        ); 
       
 // Instantiate the controller:
 psddivide_ctrl
-	psddivde_ctrl_1
-	(
-		.clock( clock ), // master clock, active in the positive edge
-		.reset( reset ), // master reset, synchronous and active high
-	
-		.run( run ),     // set to 1 during one clock cycle to start a division
-		.busy( busy ),
-
-		.start( start ), // set to 1 during one clock cycle to start a division
-		.stop( stop ),   // set to 1 during one clock cycle to load the output registers
-	);
+        psddivde_ctrl_1
+		(
+	      .clock( clock ), // master clock, active in the positive edge
+          .reset( reset ), // master reset, synchronous and active high
+		
+		  .run( run ),     // set to 1 during one clock cycle to start a division
+          .start( start ), // set to 1 during one clock cycle to start a division
+          .stop( stop ),   // set to 1 during one clock cycle to load the output registers
+          .busy( busy )
+		);
 		
 endmodule
 			   

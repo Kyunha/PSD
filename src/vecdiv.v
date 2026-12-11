@@ -50,7 +50,7 @@ psddivide_top
     ); 
 
 vecdiv_ctrl
-    vecdiv_fsm
+    vecdiv_ctrl_1
     (   
         .clock ( clock ),
         .reset ( reset ),
