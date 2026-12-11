@@ -27,24 +27,52 @@ module vecdiv(
     output Wenable,
     output busyvd
     );
+
+wire [31:0] divisor, dividend, quotient, rest;
+
+wire run, busy;
 	 
 	 
-psddivide
-       psddivide_1
-      ( 
+psddivide_top
+    psddivide_1
+    ( 
 	    .clock( clock ), // master clock, active in the positive edge
         .reset( reset ), // master reset, synchronous and active high
 		
-        .start( start ), // set to 1 during one clock cycle to start a division
-        .stop( stop ),   // set to 1 during one clock cycle to load the output registers
+        .run( run ), // set to 1 during one clock cycle to start a division
+        .busy( busy ),   // set to 1 during one clock cycle to load the output registers
 		
         .dividend( dividend ),  // the operands
         .divisor( divisor ), 
 		
         .quotient( quotient ),  // the results
         .rest( rest ) 
-        ); 
+    ); 
+
+vecdiv_ctrl
+    vecdiv_fsm
+    (   
+        .clock ( clock ),
+        .reset ( reset ),
+
+        .busyvd ( busyvd ),
+        .startvd ( startvd ),
+
+        // Memory Access
+        .Rdata ( Rdata ),
+        .Wdata ( Wdata ),
+        .Wenable ( Wenable ),
+        .Ndata ( Ndata ),
+
+        // PSD Divide
+        .run( run ), // set to 1 during one clock cycle to start a division
+        .busy( busy ),   // set to 1 during one clock cycle to load the output registers
+
+        .dividend( dividend ),  // the operands
+        .divisor( divisor ), 
+        .quotient( quotient ),  // the results
+        .rest( rest ), 
+
+    );
 		  
-
-
 endmodule
